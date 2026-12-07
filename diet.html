@@ -1,187 +1,342 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Diet & Nutrition | FitTrack</title>
-
+<!-- Diet & Nutrition page - built by Vignesh (FitTrack team) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
+/* Same colour theme as the FitTrack home page */
+:root {
+    --bg-dark: #0b0f19;
+    --surface: #131a2a;
+    --surface-alt: #0f1624;
+    --primary: #a3e635;
+    --primary-dark: #84cc16;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #1e293b;
+    --radius: 12px;
 }
-
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-    background: #f5f8fc;
-    color: #263445;
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text);
+    line-height: 1.6;
 }
+a { color: inherit; text-decoration: none; }
+.container { width: 90%; max-width: 1100px; margin: 0 auto; }
 
-nav {
-    background: white;
-    padding: 18px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+/* Navigation */
+header {
+    background: var(--bg-dark);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
 }
+.navbar { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+.logo { font-size: 1.4rem; font-weight: 700; }
+.logo span { color: var(--primary); }
+.nav-links { display: flex; gap: 1.75rem; list-style: none; }
+.nav-links a { color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+.nav-links a:hover, .nav-links a.active { color: var(--primary); font-weight: 600; }
+.menu-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
 
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: #2563eb;
+/* Hero */
+.hero { background: var(--surface-alt); border-bottom: 1px solid var(--border); padding: 4rem 0; }
+.badge {
+    display: inline-block; background: rgba(163,230,53,0.14); color: var(--primary);
+    border: 1px solid rgba(163,230,53,0.3); border-radius: 999px;
+    font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.75rem; margin-bottom: 1rem;
 }
+.hero h1 { font-size: 2.5rem; line-height: 1.2; margin-bottom: 1rem; }
+.hero p { color: var(--muted); max-width: 620px; font-size: 1.05rem; }
 
-nav a {
-    text-decoration: none;
-    color: #263445;
-    margin-left: 18px;
-    font-weight: 600;
+/* Sections and cards */
+section { padding: 4rem 0; }
+.section-header { text-align: center; max-width: 620px; margin: 0 auto 2.5rem; }
+.section-header h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+.section-header p { color: var(--muted); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+.card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.6rem;
+    transition: transform 0.2s, border-color 0.2s;
 }
+.card:hover { transform: translateY(-3px); border-color: rgba(163,230,53,0.45); }
+.card-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+.card h3 { margin-bottom: 0.4rem; }
+.card p, .card li { color: var(--muted); font-size: 0.95rem; }
+.card ul { padding-left: 1.1rem; margin-top: 0.5rem; }
+.tag { color: var(--primary); font-weight: 600; font-size: 0.85rem; }
 
-nav a:hover {
-    color: #2563eb;
+/* Meal plan table */
+.alt { background: var(--surface-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.tabs { display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.tab-btn {
+    background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+    border-radius: 999px; padding: 0.55rem 1.2rem; font-family: inherit; font-weight: 600; cursor: pointer;
 }
+.tab-btn.active { background: var(--primary); color: #0b0f19; border-color: var(--primary); }
+table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+th, td { text-align: left; padding: 0.9rem 1rem; border-bottom: 1px solid var(--border); }
+th { color: var(--primary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+td { color: var(--muted); }
+td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
 
-.container {
-    min-height: 75vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 30px 20px;
+/* Calculator */
+.calc-box { max-width: 680px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; }
+.calc-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; align-items: end; margin-top: 1rem; }
+.form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; }
+.form-group input, .form-group select {
+    width: 100%; padding: 0.7rem 0.85rem; background: var(--bg-dark); color: var(--text);
+    border: 1.5px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.95rem;
 }
+.btn { background: var(--primary); color: #0b0f19; border: none; border-radius: 8px; padding: 0.75rem 1.3rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+.btn:hover { background: var(--primary-dark); }
+.result { display: none; margin-top: 1.25rem; padding: 1rem; background: var(--bg-dark); border-left: 4px solid var(--primary); border-radius: 8px; color: var(--muted); }
+.result strong { color: var(--text); }
+.note { color: var(--muted); font-size: 0.8rem; margin-top: 0.75rem; }
 
-.content {
-    max-width: 650px;
-    text-align: center;
-    background: white;
-    padding: 55px 35px;
-    border-radius: 18px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+/* Footer */
+footer { border-top: 1px solid var(--border); padding: 2rem 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+/* Responsive */
+@media (max-width: 860px) {
+    .grid-3, .grid-4, .calc-form { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2rem; }
 }
-
-.icon {
-    font-size: 75px;
-    margin-bottom: 20px;
-}
-
-h1 {
-    color: #2563eb;
-    font-size: 34px;
-    margin-bottom: 15px;
-}
-
-p {
-    color: #64748b;
-    line-height: 1.8;
-    margin-bottom: 15px;
-}
-
-.status {
-    display: inline-block;
-    background: #fff4d6;
-    color: #a16207;
-    padding: 8px 18px;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 20px;
-}
-
-.home-btn {
-    display: inline-block;
-    margin-top: 15px;
-    padding: 12px 25px;
-    background: #2563eb;
-    color: white;
-    text-decoration: none;
-    border-radius: 8px;
-}
-
-.home-btn:hover {
-    background: #1d4ed8;
-}
-
-footer {
-    background: #172554;
-    color: white;
-    text-align: center;
-    padding: 22px;
-}
-
-@media(max-width: 768px) {
-    nav {
-        flex-direction: column;
-        gap: 15px;
+@media (max-width: 720px) {
+    .menu-toggle { display: block; }
+    .nav-links {
+        display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%;
+        background: var(--surface); padding: 1.25rem 5%; gap: 1rem; border-bottom: 1px solid var(--border);
     }
-
-    nav a {
-        margin: 5px;
-        font-size: 13px;
-    }
-
-    h1 {
-        font-size: 27px;
-    }
-
-    .content {
-        padding: 40px 20px;
-    }
+    .nav-links.open { display: flex; }
+    td, th { padding: 0.7rem; font-size: 0.85rem; }
 }
 </style>
 </head>
-
 <body>
 
-<nav>
-    <div class="logo">⚡ FitTrack</div>
-
-    <div>
-        <a href="index.html">Home</a>
-        <a href="workout.html">Workout</a>
-        <a href="diet.html">Diet & Nutrition</a>
-        <a href="wellness.html">Health & Wellness</a>
-        <a href="about.html">About Us</a>
+<!-- Header / Navbar (same links as the home page) -->
+<header>
+    <div class="container navbar">
+        <a href="index.html" class="logo">⚡ Fit<span>Track</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="workout.html">Workout</a></li>
+            <li><a href="diet.html" class="active">Diet & Nutrition</a></li>
+            <li><a href="wellness.html">Health & Wellness</a></li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
     </div>
-</nav>
+</header>
 
-<div class="container">
-
-    <div class="content">
-
-        <div class="icon">🥗</div>
-
-        <div class="status">🚧 UNDER CONSTRUCTION</div>
-
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <span class="badge">Eat Healthy • Stay Fit • Live Better</span>
         <h1>Diet & Nutrition</h1>
-
-        <p>
-            A healthier lifestyle starts with better food choices!
-            We're working on bringing you useful nutrition tips,
-            healthy meal ideas and balanced diet guidance.
-        </p>
-
-        <p>
-            Our Diet & Nutrition section is currently under development.
-            We're preparing something healthy and exciting for you!
-        </p>
-
-        <h3>Coming Soon!</h3>
-
-        <p>Eat Healthy • Stay Fit • Live Better</p>
-
-        <a href="index.html" class="home-btn">Back to Home</a>
-
+        <p>Simple, everyday food guidance for students and working people: understand the basics of
+           nutrition, follow an easy meal plan for your goal, and work out how much protein you need.</p>
     </div>
+</section>
 
-</div>
+<!-- Nutrition basics -->
+<section>
+    <div class="container">
+        <div class="section-header">
+            <h2>Nutrition Basics</h2>
+            <p>Your plate needs a balance of these four. Every meal should have at least two of them.</p>
+        </div>
+        <div class="grid-4">
+            <div class="card">
+                <div class="card-icon">🍗</div>
+                <h3>Protein</h3>
+                <p>Builds and repairs muscle.</p>
+                <p class="tag">Eggs, paneer, dal, chicken, curd</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🍚</div>
+                <h3>Carbohydrates</h3>
+                <p>Main source of energy.</p>
+                <p class="tag">Rice, millets, oats, chapati</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🥑</div>
+                <h3>Healthy Fats</h3>
+                <p>Support hormones and brain health.</p>
+                <p class="tag">Nuts, seeds, groundnut oil</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🥦</div>
+                <h3>Fibre & Vitamins</h3>
+                <p>Help digestion and immunity.</p>
+                <p class="tag">Vegetables, fruits, greens</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Meal plans -->
+<section class="alt" id="meal-plans">
+    <div class="container">
+        <div class="section-header">
+            <h2>Sample Meal Plans</h2>
+            <p>Pick your goal to see a simple one-day Indian meal plan.</p>
+        </div>
+        <div class="tabs">
+            <button class="tab-btn active" data-plan="loss">Weight Loss</button>
+            <button class="tab-btn" data-plan="gain">Muscle Gain</button>
+            <button class="tab-btn" data-plan="balanced">Balanced Diet</button>
+        </div>
+        <table>
+            <thead>
+                <tr><th>Meal</th><th>What to eat</th></tr>
+            </thead>
+            <tbody id="planBody"></tbody>
+        </table>
+    </div>
+</section>
+
+<!-- Healthy habits -->
+<section>
+    <div class="container">
+        <div class="section-header">
+            <h2>Healthy Eating Habits</h2>
+            <p>Small daily habits matter more than strict diets.</p>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">💧</div>
+                <h3>Stay Hydrated</h3>
+                <ul>
+                    <li>Drink 2.5–3 litres of water a day</li>
+                    <li>Start the morning with a glass of water</li>
+                    <li>Choose buttermilk or tender coconut over soft drinks</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">🍽️</div>
+                <h3>Eat Smart</h3>
+                <ul>
+                    <li>Fill half your plate with vegetables</li>
+                    <li>Add a protein source to every meal</li>
+                    <li>Eat slowly and stop when 80% full</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">🚫</div>
+                <h3>Limit These</h3>
+                <ul>
+                    <li>Fried snacks and bakery items</li>
+                    <li>Sugary drinks and packaged juices</li>
+                    <li>Late-night heavy meals</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Protein calculator -->
+<section class="alt" id="protein-calc">
+    <div class="container">
+        <div class="calc-box">
+            <h2>Daily Protein Calculator</h2>
+            <p class="note">Enter your weight and activity level to see a daily protein target.</p>
+            <form class="calc-form" id="proteinForm">
+                <div class="form-group">
+                    <label for="weightInput">Weight (kg)</label>
+                    <input type="number" id="weightInput" placeholder="e.g. 70" min="20" max="250" required>
+                </div>
+                <div class="form-group">
+                    <label for="activityInput">Activity level</label>
+                    <select id="activityInput">
+                        <option value="0.8">Not active</option>
+                        <option value="1.2" selected>Moderately active</option>
+                        <option value="1.6">Regular gym / sports</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Calculate</button>
+            </form>
+            <div class="result" id="proteinResult"></div>
+            <p class="note">General guidance only. Please consult a doctor or dietitian for a personal plan.</p>
+        </div>
+    </div>
+</section>
 
 <footer>
-    <p>© 2026 FitTrack | Health & Fitness Project</p>
-    <p>Stay Healthy. Stay Active. Stay Fit!</p>
+    <div class="container">
+        <p>© 2026 FitTrack — Health & Fitness Project</p>
+        <p>Diet & Nutrition page by Vignesh</p>
+    </div>
 </footer>
+
+<script>
+// 1. Mobile navigation toggle
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+// 2. Meal plan tabs
+const plans = {
+    loss: [
+        ['Early morning', 'Warm water with lemon, 5 soaked almonds'],
+        ['Breakfast', '2 idlis or 1 bowl oats with sambar / milk, 1 boiled egg'],
+        ['Mid-morning', '1 fruit (guava, apple or orange)'],
+        ['Lunch', '1 cup brown rice or 2 chapatis, dal, vegetable poriyal, salad'],
+        ['Evening', 'Green tea with roasted chana'],
+        ['Dinner', 'Millet dosa or vegetable soup with grilled paneer / chicken']
+    ],
+    gain: [
+        ['Early morning', 'Banana with peanut butter'],
+        ['Breakfast', '3-egg omelette, 2 chapatis or 4 idlis, 1 glass milk'],
+        ['Mid-morning', 'Curd with fruit and nuts'],
+        ['Lunch', 'Rice, dal, chicken or paneer curry, vegetables, curd'],
+        ['Evening', 'Sprouts salad or peanut chikki, after-workout milk / whey'],
+        ['Dinner', 'Chapatis with egg or soya curry, vegetables']
+    ],
+    balanced: [
+        ['Early morning', 'Water, a few soaked nuts'],
+        ['Breakfast', 'Pongal or upma with vegetables, 1 egg or sundal'],
+        ['Mid-morning', '1 seasonal fruit'],
+        ['Lunch', 'Rice, sambar, rasam, keerai (greens), curd'],
+        ['Evening', 'Buttermilk and a handful of roasted groundnuts'],
+        ['Dinner', '2 chapatis or ragi dosa with dal and vegetables']
+    ]
+};
+const planBody = document.getElementById('planBody');
+function showPlan(name) {
+    planBody.innerHTML = plans[name]
+        .map(([meal, food]) => `<tr><td>${meal}</td><td>${food}</td></tr>`)
+        .join('');
+    document.querySelectorAll('.tab-btn').forEach(btn =>
+        btn.classList.toggle('active', btn.dataset.plan === name));
+}
+document.querySelectorAll('.tab-btn').forEach(btn =>
+    btn.addEventListener('click', () => showPlan(btn.dataset.plan)));
+showPlan('loss');
+
+// 3. Daily protein calculator (grams per kg of body weight)
+document.getElementById('proteinForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const weight = parseFloat(document.getElementById('weightInput').value);
+    const factor = parseFloat(document.getElementById('activityInput').value);
+    if (!weight || weight <= 0) return;
+    const grams = Math.round(weight * factor);
+    const result = document.getElementById('proteinResult');
+    result.style.display = 'block';
+    result.innerHTML = `Aim for about <strong>${grams} g of protein</strong> a day — roughly
+        <strong>${Math.round(grams / 3)} g per meal</strong> across 3 meals.`;
+});
+</script>
 
 </body>
 </html>
